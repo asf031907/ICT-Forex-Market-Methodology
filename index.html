@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Forex Market Methodology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.85)), 
+                        url('https://picsum.photos/seed/forex-trading-charts/1280/720.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .content {
+            text-align: center;
+            max-width: 80%;
+            z-index: 2;
+        }
+        .title {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        .subtitle {
+            font-size: 24px;
+            font-weight: 400;
+            color: #a3c2e3;
+            margin-bottom: 40px;
+        }
+        .highlight {
+            color: #4fc3f7;
+            font-weight: 600;
+        }
+        .icon-container {
+            margin-bottom: 40px;
+        }
+        .material-icons {
+            font-size: 64px;
+            color: #4fc3f7;
+        }
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            font-size: 18px;
+            color: #a3c2e3;
+        }
+        
+        /* Side Navigation Styles */
+        .side-nav {
+            position: fixed;
+            width: 220px; /* Full width */
+            left: -210px; /* Move it off-screen by full width minus the visible "handle" (e.g., 10px) */
+            top: 0;
+            height: 100vh;
+            background-color: rgba(26, 54, 93, 0.9);
+            z-index: 1000;
+            /* Transition the 'left' property instead of 'width' */
+            transition: left 0.3s ease; 
+            overflow: hidden;
+        }
+        .side-nav:hover {
+            left: 0;
+        }
+        .nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .nav-icon {
+            min-width: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .nav-icon .material-icons {
+            font-size: 24px;
+            color: #4fc3f7;
+        }
+        .nav-title {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 18px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .side-nav:hover .nav-title {
+            opacity: 1;
+        }
+        .nav-items {
+            padding: 20px 0;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 10px;
+            color: #a3c2e3;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .nav-item:hover {
+            background-color: rgba(79, 195, 247, 0.1);
+            color: #ffffff;
+        }
+        .nav-item.active {
+            background-color: rgba(79, 195, 247, 0.2);
+            color: #4fc3f7;
+        }
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background-color: #4fc3f7;
+        }
+        .nav-item .material-icons {
+            font-size: 20px;
+            margin-right: 0;
+        }
+        .nav-text {
+            margin-left: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .side-nav:hover .nav-text {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Side Navigation -->
+    <div class="side-nav">
+        <div class="nav-header">
+            <div class="nav-icon">
+                <i class="material-icons">menu</i>
+            </div>
+            <div class="nav-title">Home</div>
+        </div>
+        <div class="nav-items">
+            <a href="index.html" class="nav-item active">
+                <div class="nav-icon">
+                    <i class="material-icons">home</i>
+                </div>
+                <div class="nav-text">Title Slide</div>
+            </a>
+            <a href="2.html" class="nav-item">
+                <div class="nav-icon">
+                    <i class="material-icons">lightbulb</i>
+                </div>
+                <div class="nav-text">Key Concepts</div>
+            </a>
+            <a href="3.html" class="nav-item">
+                <div class="nav-icon">
+                    <i class="material-icons">account_tree</i>
+                </div>
+                <div class="nav-text">Market Structure</div>
+            </a>
+            <a href="4.html" class="nav-item">
+                <div class="nav-icon">
+                    <i class="material-icons">trending_up</i>
+                </div>
+                <div class="nav-text">Fair Value Gaps</div>
+            </a>
+            <a href="5.html" class="nav-item">
+                <div class="nav-icon">
+                    <i class="material-icons">schedule</i>
+                </div>
+                <div class="nav-text">Kill Zones</div>
+            </a>
+            <a href="6.html" class="nav-item">
+                <div class="nav-icon">
+                    <i class="material-icons">access_time</i>
+                </div>
+                <div class="nav-text">Bangladesh Time</div>
+            </a>
+        </div>
+    </div>
+    
+    <div class="slide" id="slide1">
+        <div class="content">
+            <div class="icon-container">
+                <i class="material-icons">trending_up</i>
+            </div>
+            <h1 class="title">ICT Forex Market Methodology</h1>
+            <p class="subtitle">Understanding <span class="highlight">Inner Circle Trader</span> concepts with <span class="highlight">Bangladesh Time Conversion</span></p>
+        </div>
+        <div class="footer">
+            A comprehensive guide to ICT trading principles and market timing
+        </div>
+    </div>
+</body>
+</html>
